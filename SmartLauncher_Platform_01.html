@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartLauncher Platform 기획서 - Title</title>
+  <style>
+    :root{
+      --bg0:#0b0f18;
+      --bg1:#070a12;
+      --fg:#eaf0ff;
+      --muted:#a8b3cf;
+      --accent:#6ea8ff;
+      --card:#0f1626;
+      --grid:rgba(255,255,255,.06);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 700px at 18% 20%, rgba(110,168,255,.18), transparent 55%),
+                  radial-gradient(900px 600px at 75% 75%, rgba(132,255,230,.10), transparent 60%),
+                  linear-gradient(180deg, var(--bg0), var(--bg1));
+      color:var(--fg);
+      font-family: "Pretendard", "Noto Sans KR", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      display:flex;
+      min-height:100vh;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    /* ====== Slide (PPT-friendly 16:9) ====== */
+    .slide-wrap{
+      width:min(100%, 1200px);
+    }
+    .slide{
+      width:1920px; height:1080px; /* 16:9 PPT 기준 */
+      background:
+        linear-gradient(90deg, transparent 0, transparent 47%, rgba(110,168,255,.06) 50%, transparent 53%, transparent 100%),
+        radial-gradient(1100px 700px at 30% 20%, rgba(110,168,255,.12), transparent 60%),
+        radial-gradient(900px 600px at 75% 70%, rgba(132,255,230,.08), transparent 62%),
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:28px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.55);
+      position:relative;
+      overflow:hidden;
+      transform-origin: top left;
+    }
+
+    /* Scale down to fit viewport while preserving 1920x1080 for capture */
+    .scale{
+      width:100%;
+      aspect-ratio: 16 / 9;
+      position:relative;
+    }
+    .scale > .slide{
+      position:absolute; inset:0;
+      transform: scale(var(--s));
+    }
+
+    /* Decorative grid */
+    .grid{
+      position:absolute; inset:-2px;
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(700px 480px at 30% 20%, rgba(0,0,0,1), rgba(0,0,0,0));
+      pointer-events:none;
+      opacity:.9;
+    }
+
+    .content{
+      position:absolute; inset:0;
+      padding:120px 160px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:28px;
+    }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      color:var(--muted);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      font-weight:650;
+      font-size:22px;
+    }
+    .kicker .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: var(--accent);
+      box-shadow:0 0 0 6px rgba(110,168,255,.18);
+    }
+
+    h1{
+      margin:0;
+      font-size:92px;
+      line-height:1.05;
+      letter-spacing:-0.02em;
+    }
+    .subtitle{
+      margin-top:6px;
+      font-size:44px;
+      color:var(--muted);
+      letter-spacing:-0.01em;
+    }
+
+    .footer{
+      position:absolute;
+      left:160px;
+      bottom:90px;
+      color:rgba(234,240,255,.65);
+      font-size:22px;
+    }
+
+    /* Logo bottom-right */
+    .logo{
+      position:absolute;
+      right:120px;
+      bottom:80px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:14px 18px;
+      border-radius:16px;
+      background:rgba(15,22,38,.55);
+      border:1px solid rgba(255,255,255,.10);
+      backdrop-filter: blur(8px);
+    }
+    .logo .brand{
+      font-weight:900;
+      letter-spacing:-0.01em;
+      font-size:26px;
+      line-height:1.1;
+    }
+/* Print / export helpers */
+    @media print{
+      body{background:#000; padding:0}
+      .slide-wrap{width:auto}
+      .scale{aspect-ratio:auto}
+      .scale>.slide{position:relative; transform:none}
+      .slide{border-radius:0; border:none; box-shadow:none}
+    }
+
+    /* Small helper text */
+    .hint{
+      margin-top:14px;
+      color:rgba(234,240,255,.55);
+      font-size:14px;
+      line-height:1.5;
+      text-align:center;
+    }
+    code{background:rgba(255,255,255,.08); padding:2px 6px; border-radius:6px}
+  </style>
+</head>
+<body>
+  <div class="slide-wrap">
+    <div class="scale" id="scaleBox">
+      <div class="slide" id="slide">
+        <div class="grid"></div>
+
+        <div class="content">
+          <div class="kicker"><span class="dot"></span>Planning Document</div>
+          <div>
+            <h1>SmartLauncher Platform<br/>기획서</h1>
+            <div class="subtitle">Single Production Data Flow</div>
+          </div>
+        </div>
+
+        <div class="footer">Cadwin Production Integration • 2026</div>
+
+        <div class="logo" aria-label="CadwinSystem Logo">
+          <div class="brand">CadwinSystem</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint">
+      화면에 맞게 자동 축소됩니다. PPT에 캡쳐할 땐 브라우저 줌을 <code>100%</code>로 두고 캡쳐하면 16:9 비율로 깔끔합니다.
+    </div>
+  </div>
+
+  <script>
+    // Scale 1920x1080 slide to fit available width while keeping crisp capture sizing.
+    (function(){
+      const slide = document.getElementById('slide');
+      const box = document.getElementById('scaleBox');
+      function fit(){
+        const w = box.clientWidth;
+        const h = box.clientHeight;
+        const s = Math.min(w/1920, h/1080);
+        slide.style.setProperty('--s', s);
+      }
+      window.addEventListener('resize', fit, {passive:true});
+      fit();
+    })();
+  </script>
+</body>
+</html>

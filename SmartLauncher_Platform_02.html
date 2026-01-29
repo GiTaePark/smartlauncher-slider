@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartLauncher Platform 기획서 - 목차</title>
+  <style>
+    :root{
+      --bg0:#0b0f18;
+      --bg1:#070a12;
+      --fg:#eaf0ff;
+      --muted:#a8b3cf;
+      --accent:#6ea8ff;
+      --grid:rgba(255,255,255,.06);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1200px 700px at 20% 20%, rgba(110,168,255,.18), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      color:var(--fg);
+      font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      display:flex;
+      min-height:100vh;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .slide-wrap{width:min(100%,1200px);}
+    .scale{width:100%;aspect-ratio:16/9;position:relative;}
+    .slide{
+      width:1920px;height:1080px;
+      position:absolute;inset:0;
+      background:
+        radial-gradient(1000px 600px at 70% 70%, rgba(132,255,230,.08), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:28px;
+      box-shadow:0 30px 90px rgba(0,0,0,.55);
+      transform-origin:top left;
+    }
+
+    .grid{
+      position:absolute;inset:-2px;
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size:64px 64px;
+      mask-image:radial-gradient(700px 480px at 30% 20%, rgba(0,0,0,1), rgba(0,0,0,0));
+      pointer-events:none;
+    }
+
+    .content{
+      position:absolute;inset:0;
+      padding:110px 160px;
+      display:grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap:80px;
+      align-items:start;
+    }
+
+    h1{
+      margin:0;
+      font-size:72px;
+      line-height:1.1;
+      letter-spacing:-0.02em;
+    }
+    .subtitle{
+      margin-top:16px;
+      font-size:34px;
+      color:var(--muted);
+    }
+
+    .toc{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:26px 40px;
+      margin-top:20px;
+    }
+    .item{
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+      padding:18px 20px;
+      border-radius:16px;
+      background:rgba(15,22,38,.55);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .num{
+      font-size:28px;
+      font-weight:900;
+      color:var(--accent);
+      line-height:1;
+      margin-top:2px;
+    }
+    .txt{
+      font-size:24px;
+      line-height:1.4;
+    }
+
+    .footer{
+      position:absolute;
+      left:160px;
+      bottom:90px;
+      font-size:22px;
+      color:rgba(234,240,255,.65);
+    }
+    .logo{
+      position:absolute;
+      right:120px;
+      bottom:80px;
+      padding:14px 18px;
+      border-radius:16px;
+      background:rgba(15,22,38,.55);
+      border:1px solid rgba(255,255,255,.10);
+      font-size:26px;
+      font-weight:900;
+      letter-spacing:-0.01em;
+    }
+
+    @media print{
+      body{background:#000;padding:0}
+      .scale{aspect-ratio:auto}
+      .slide{border:none;border-radius:0;box-shadow:none;transform:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-wrap">
+    <div class="scale" id="scaleBox">
+      <div class="slide" id="slide">
+        <div class="grid"></div>
+
+        <div class="content">
+          <div>
+            <h1>목차</h1>
+            <div class="subtitle">SmartLauncher Platform 기획 흐름</div>
+          </div>
+
+          <div class="toc">
+            <div class="item"><div class="num">01</div><div class="txt">추가하는 회사의 본질</div></div>
+            <div class="item"><div class="num">02</div><div class="txt">현재 자사 조산 생산 소프트웨어 구조 분석</div></div>
+            <div class="item"><div class="num">03</div><div class="txt">통합이 느껴지지 않는 이유</div></div>
+            <div class="item"><div class="num">04</div><div class="txt">통합 비전 : Single Production Data Flow</div></div>
+            <div class="item"><div class="num">05</div><div class="txt">통합 실행 전략</div></div>
+            <div class="item"><div class="num">06</div><div class="txt">SmartLauncher의 역할과 위치</div></div>
+            <div class="item"><div class="num">07</div><div class="txt">SmartLauncher 기반 Platform 확장 방향</div></div>
+            <div class="item"><div class="num">08</div><div class="txt">기대 효과 및 향후 단계</div></div>
+          </div>
+        </div>
+
+        <div class="footer">Cadwin Production Integration • 2026</div>
+        <div class="logo">CadwinSystem</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const slide=document.getElementById('slide');
+      const box=document.getElementById('scaleBox');
+      function fit(){
+        const s=Math.min(box.clientWidth/1920, box.clientHeight/1080);
+        slide.style.transform='scale('+s+')';
+      }
+      window.addEventListener('resize',fit,{passive:true});
+      fit();
+    })();
+  </script>
+</body>
+</html>

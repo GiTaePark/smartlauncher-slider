@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>기대 효과</title>
+<style>
+:root{--bg0:#0b0f18;--bg1:#070a12;--fg:#eaf0ff;--muted:#a8b3cf;--accent:#6ea8ff;}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg0),var(--bg1));color:var(--fg);
+font-family:"Pretendard","Noto Sans KR",system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+.slide-wrap{width:min(100%,1200px);}
+.scale{width:100%;aspect-ratio:16/9;position:relative;}
+.slide{width:1920px;height:1080px;position:absolute;inset:0;
+background:radial-gradient(900px 600px at 75% 70%, rgba(132,255,230,.08), transparent 60%);
+border:1px solid rgba(255,255,255,.10);border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.55);transform-origin:top left;}
+.content{position:absolute;inset:0;padding:120px 160px;display:flex;flex-direction:column;gap:44px;}
+h1{margin:0;font-size:64px;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.card{padding:36px 40px;border-radius:22px;background:rgba(15,22,38,.65);border:1px solid rgba(255,255,255,.10);}
+.card h3{margin:0 0 14px 0;font-size:30px;color:var(--accent);}
+.card p{margin:0;font-size:26px;line-height:1.55;}
+.footer{position:absolute;left:160px;bottom:90px;font-size:22px;color:rgba(234,240,255,.65);}
+.logo{position:absolute;right:120px;bottom:80px;padding:14px 18px;border-radius:16px;
+background:rgba(15,22,38,.55);border:1px solid rgba(255,255,255,.10);font-size:26px;font-weight:900;}
+</style>
+</head>
+<body>
+<div class="slide-wrap"><div class="scale" id="box"><div class="slide" id="slide">
+<div class="content">
+<h1>8. 기대 효과</h1>
+
+<div class="cards">
+<div class="card">
+<h3>통합 인식의 전환</h3>
+<p>
+개별 프로그램 중심에서<br/>
+<strong>생산 흐름 중심의 통합 구조</strong>로 인식 전환
+</p>
+</div>
+
+<div class="card">
+<h3>생산 데이터 일관성</h3>
+<p>
+공정별로 분절되던 데이터가<br/>
+<strong>하나의 Production Data Flow</strong>로 연결
+</p>
+</div>
+
+<div class="card">
+<h3>현업 실행 효율</h3>
+<p>
+SmartLauncher 단일 진입점으로<br/>
+<strong>작업 맥락(Context) 유지</strong>
+</p>
+</div>
+
+<div class="card">
+<h3>확장 가능한 구조</h3>
+<p>
+공정·고객·외부 연계에 대해<br/>
+<strong>구조적으로 대응 가능한 Platform</strong>
+</p>
+</div>
+</div>
+</div>
+<div class="footer">Cadwin Production Integration • 2026</div>
+<div class="logo">CadwinSystem</div>
+</div></div></div>
+<script>
+(function(){const s=document.getElementById('slide'),b=document.getElementById('box');
+function fit(){s.style.transform='scale('+Math.min(b.clientWidth/1920,b.clientHeight/1080)+')';}
+window.addEventListener('resize',fit);fit();})();
+</script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>SmartLauncher 핵심 역할</title>
+<style>
+:root{--bg0:#0b0f18;--bg1:#070a12;--fg:#eaf0ff;--muted:#a8b3cf;--accent:#6ea8ff;}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg0),var(--bg1));color:var(--fg);
+font-family:"Pretendard","Noto Sans KR",system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+.slide-wrap{width:min(100%,1200px);}
+.scale{width:100%;aspect-ratio:16/9;position:relative;}
+.slide{width:1920px;height:1080px;position:absolute;inset:0;
+background:radial-gradient(900px 600px at 75% 70%, rgba(132,255,230,.08), transparent 60%);
+border:1px solid rgba(255,255,255,.10);border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.55);transform-origin:top left;}
+.content{position:absolute;inset:0;padding:120px 160px;display:flex;flex-direction:column;gap:42px;}
+h1{margin:0;font-size:64px;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.card{padding:36px 40px;border-radius:22px;background:rgba(15,22,38,.65);border:1px solid rgba(255,255,255,.10);}
+.card h3{margin:0 0 14px 0;font-size:30px;color:var(--accent);}
+.card p{margin:0;font-size:26px;line-height:1.55;}
+.footer{position:absolute;left:160px;bottom:90px;font-size:22px;color:rgba(234,240,255,.65);}
+.logo{position:absolute;right:120px;bottom:80px;padding:14px 18px;border-radius:16px;
+background:rgba(15,22,38,.55);border:1px solid rgba(255,255,255,.10);font-size:26px;font-weight:900;}
+</style>
+</head>
+<body>
+<div class="slide-wrap"><div class="scale" id="box"><div class="slide" id="slide">
+<div class="content">
+<h1>6. SmartLauncher의 핵심 역할</h1>
+
+<div class="cards">
+<div class="card">
+<h3>Single Entry Point</h3>
+<p>
+프로젝트 / 호선 / 블록 기준으로<br/>
+생산 작업을 시작하는<br/>
+<strong>유일한 진입점</strong>
+</p>
+</div>
+
+<div class="card">
+<h3>Production Context 관리</h3>
+<p>
+공정 App이 공유하는<br/>
+생산 기준 정보와 작업 범위를<br/>
+<strong>일관되게 유지</strong>
+</p>
+</div>
+
+<div class="card">
+<h3>Execution App 연계</h3>
+<p>
+SmartHull / SmartNest / SmartWeld / SmartPaint / SmartJig<br/>
+공정별 전문 App을<br/>
+<strong>하나의 생산 실행 흐름으로 연결</strong>
+</p>
+</div>
+
+<div class="card">
+<h3>실행 흐름 가시화</h3>
+<p>
+현재 공정·App·처리 범위를<br/>
+생산 흐름 관점에서<br/>
+<strong>직관적으로 표현</strong>
+</p>
+</div>
+</div>
+</div>
+<div class="footer">Cadwin Production Integration • 2026</div>
+<div class="logo">CadwinSystem</div>
+</div></div></div>
+<script>
+(function(){const s=document.getElementById('slide'),b=document.getElementById('box');
+function fit(){s.style.transform='scale('+Math.min(b.clientWidth/1920,b.clientHeight/1080)+')';}
+window.addEventListener('resize',fit);fit();})();
+</script>
+</body>
+</html>

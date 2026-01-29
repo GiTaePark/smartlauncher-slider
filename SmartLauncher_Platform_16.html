@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>SmartLauncher 기반 Platform 확장 방향</title>
+<style>
+:root{--bg0:#0b0f18;--bg1:#070a12;--fg:#eaf0ff;--muted:#a8b3cf;--accent:#6ea8ff;}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg0),var(--bg1));color:var(--fg);
+font-family:"Pretendard","Noto Sans KR",system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+.slide-wrap{width:min(100%,1200px);}
+.scale{width:100%;aspect-ratio:16/9;position:relative;}
+.slide{width:1920px;height:1080px;position:absolute;inset:0;
+background:radial-gradient(900px 600px at 75% 70%, rgba(132,255,230,.08), transparent 60%);
+border:1px solid rgba(255,255,255,.10);border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.55);transform-origin:top left;}
+.content{position:absolute;inset:0;padding:120px 160px;display:flex;flex-direction:column;gap:44px;}
+h1{margin:0;font-size:64px;}
+.lead{font-size:30px;color:var(--muted);line-height:1.55;max-width:1500px;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.card{padding:36px 40px;border-radius:22px;background:rgba(15,22,38,.65);border:1px solid rgba(255,255,255,.10);}
+.card h3{margin:0 0 14px 0;font-size:30px;color:var(--accent);}
+.card li{font-size:26px;line-height:1.55;}
+.statement{padding:40px;border-radius:26px;border:2px solid rgba(110,168,255,.55);
+background:rgba(110,168,255,.08);font-size:32px;font-weight:900;line-height:1.4;}
+.footer{position:absolute;left:160px;bottom:90px;font-size:22px;color:rgba(234,240,255,.65);}
+.logo{position:absolute;right:120px;bottom:80px;padding:14px 18px;border-radius:16px;
+background:rgba(15,22,38,.55);border:1px solid rgba(255,255,255,.10);font-size:26px;font-weight:900;}
+</style>
+</head>
+<body>
+<div class="slide-wrap"><div class="scale" id="box"><div class="slide" id="slide">
+<div class="content">
+<h1>7. SmartLauncher 기반 Platform 확장 방향</h1>
+<div class="lead">
+SmartLauncher는 단일 제품이나 일회성 통합을 넘어,<br/>
+<strong>지속적으로 확장 가능한 조선 Production Platform</strong>을 지향한다.
+</div>
+
+<div class="cards">
+<div class="card">
+<h3>확장의 기본 원칙</h3>
+<ul>
+<li>기존 제품 구조 유지</li>
+<li>공정 전문성은 각 App에 유지</li>
+<li>공통 기능·데이터는 Platform에서 관리</li>
+<li>DB 직접 접근 ❌ → API 기반 확장 ⭕</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>확장의 방향성</h3>
+<ul>
+<li>유연하지만 통제 가능한 구조</li>
+<li>기존 생산 흐름을 해치지 않는 확장</li>
+<li>장기적인 Platform 진화 전제</li>
+</ul>
+</div>
+</div>
+
+<div class="statement">
+확장은 기능 추가가 아니라,<br/>
+<span style="color:var(--accent)">생산 실행 구조를 키워가는 과정</span>이다.
+</div>
+</div>
+<div class="footer">Cadwin Production Integration • 2026</div>
+<div class="logo">CadwinSystem</div>
+</div></div></div>
+<script>
+(function(){const s=document.getElementById('slide'),b=document.getElementById('box');
+function fit(){s.style.transform='scale('+Math.min(b.clientWidth/1920,b.clientHeight/1080)+')';}
+window.addEventListener('resize',fit);fit();})();
+</script>
+</body>
+</html>

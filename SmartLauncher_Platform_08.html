@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SmartLauncher Platform 기획서 - 통합 비전(1)</title>
+<style>
+:root{--bg0:#0b0f18;--bg1:#070a12;--fg:#eaf0ff;--muted:#a8b3cf;--accent:#6ea8ff;--grid:rgba(255,255,255,.06);}
+*{box-sizing:border-box}
+body{margin:0;background:
+  radial-gradient(1200px 700px at 20% 20%, rgba(110,168,255,.18), transparent 55%),
+  radial-gradient(900px 600px at 75% 75%, rgba(132,255,230,.10), transparent 60%),
+  linear-gradient(180deg,var(--bg0),var(--bg1));
+  color:var(--fg);font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+.slide-wrap{width:min(100%,1200px);}
+.scale{width:100%;aspect-ratio:16/9;position:relative;}
+.slide{width:1920px;height:1080px;position:absolute;inset:0;
+  background:
+    radial-gradient(1000px 600px at 75% 70%, rgba(132,255,230,.08), transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+  border:1px solid rgba(255,255,255,.10);border-radius:28px;
+  box-shadow:0 30px 90px rgba(0,0,0,.55);transform-origin:top left;overflow:hidden;}
+.grid{position:absolute;inset:-2px;
+  background-image:linear-gradient(to right,var(--grid) 1px,transparent 1px),
+                   linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(700px 480px at 30% 20%, rgba(0,0,0,1), rgba(0,0,0,0));
+  pointer-events:none;opacity:.9;}
+.content{position:absolute;inset:0;padding:120px 160px;display:flex;flex-direction:column;gap:42px;}
+h1{margin:0;font-size:64px;letter-spacing:-0.02em;line-height:1.15;}
+.lead{font-size:30px;color:var(--muted);line-height:1.55;max-width:1500px;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.card{padding:34px 38px;border-radius:22px;background:rgba(15,22,38,.65);border:1px solid rgba(255,255,255,.10);}
+.card h3{margin:0 0 14px 0;font-size:30px;color:var(--accent);}
+.card p, .card li{margin:0;font-size:26px;line-height:1.55;}
+.card ul{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:10px;}
+.statement{padding:40px;border-radius:26px;border:2px solid rgba(110,168,255,.55);
+  background:rgba(110,168,255,.08);font-size:34px;font-weight:900;line-height:1.35;max-width:1500px;}
+.statement .accent{color:var(--accent);}
+.footer{position:absolute;left:160px;bottom:90px;font-size:22px;color:rgba(234,240,255,.65);}
+.logo{position:absolute;right:120px;bottom:80px;padding:14px 18px;border-radius:16px;
+  background:rgba(15,22,38,.55);border:1px solid rgba(255,255,255,.10);
+  font-size:26px;font-weight:900;letter-spacing:-0.01em;}
+.table{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);}
+.row{display:grid;grid-template-columns: 1.1fr 2.4fr;}
+.cell{padding:20px 26px;font-size:24px;border-bottom:1px solid rgba(255,255,255,.08);}
+.head{background:rgba(110,168,255,.12);font-weight:900;}
+.stage{color:var(--accent);font-weight:800;}
+.small{font-size:22px;color:rgba(234,240,255,.75);}
+</style>
+</head>
+<body>
+<div class="slide-wrap">
+  <div class="scale" id="box">
+    <div class="slide" id="slide">
+      <div class="grid"></div>
+      <div class="content">
+        <h1>4. 통합 비전 : Single Production Data Flow</h1>
+        
+<div class="lead">
+통합이 직관적으로 인식되지 않는 이유는 제품/기능의 부족이 아니라,<br/>
+<strong>조선 생산을 관통하는 공통의 중심 개념이 명확히 정의되지 않았기 때문</strong>이다.
+</div>
+
+<div class="cards">
+  <div class="card">
+    <h3>Single Production Data Flow</h3>
+    <p>
+      설계 이후 생성된 <strong>하나의 생산 데이터</strong>가<br/>
+      조선 생산 전 공정을 거치며 공정별 특성에 따라<br/>
+      <strong>‘형태만 변환’</strong>되어 일관되게 흐르는 구조
+    </p>
+  </div>
+  <div class="card">
+    <h3>핵심 전제</h3>
+    <ul>
+      <li>공정이 바뀌어도 <strong>생산 대상은 동일</strong></li>
+      <li>데이터의 <strong>본질은 변하지 않음</strong></li>
+      <li>각 공정은 동일 데이터를 <strong>자기 관점으로 해석·실행</strong></li>
+    </ul>
+  </div>
+</div>
+
+<div class="statement">
+통합의 핵심은<br/>
+<span class="accent">데이터를 공정별로 “새로 만드는 것”이 아니라</span><br/>
+하나의 생산 데이터를 공정별 <span class="accent">실행 단위로 해석</span>하는 것이다.
+</div>
+
+      </div>
+      <div class="footer">Cadwin Production Integration • 2026</div>
+      <div class="logo">CadwinSystem</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const s=document.getElementById('slide'), b=document.getElementById('box');
+  function fit(){ s.style.transform='scale('+Math.min(b.clientWidth/1920,b.clientHeight/1080)+')'; }
+  window.addEventListener('resize',fit,{passive:true}); fit();
+})();
+</script>
+</body>
+</html>

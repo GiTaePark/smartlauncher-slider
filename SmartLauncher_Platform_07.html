@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>통합이 느껴지지 않는 이유 – 데이터 관점</title>
+<style>
+:root{--bg0:#0b0f18;--bg1:#070a12;--fg:#eaf0ff;--muted:#a8b3cf;--accent:#6ea8ff;}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg0),var(--bg1));color:var(--fg);
+font-family:"Pretendard","Noto Sans KR",system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+.slide-wrap{width:min(100%,1200px);}
+.scale{width:100%;aspect-ratio:16/9;position:relative;}
+.slide{width:1920px;height:1080px;position:absolute;inset:0;
+background:radial-gradient(900px 600px at 75% 70%, rgba(132,255,230,.08), transparent 60%);
+border:1px solid rgba(255,255,255,.10);border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.55);transform-origin:top left;}
+.content{position:absolute;inset:0;padding:120px 160px;display:flex;flex-direction:column;gap:46px;}
+h1{margin:0;font-size:64px;}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:36px;}
+.item{padding:28px 32px;border-radius:20px;background:rgba(15,22,38,.65);border:1px solid rgba(255,255,255,.10);
+font-size:26px;line-height:1.5;}
+.statement{padding:40px;border-radius:26px;border:2px solid rgba(110,168,255,.55);
+background:rgba(110,168,255,.08);font-size:32px;font-weight:800;line-height:1.45;max-width:1500px;}
+.footer{position:absolute;left:160px;bottom:90px;font-size:22px;color:rgba(234,240,255,.65);}
+.logo{position:absolute;right:120px;bottom:80px;padding:14px 18px;border-radius:16px;
+background:rgba(15,22,38,.55);border:1px solid rgba(255,255,255,.10);font-size:26px;font-weight:900;}
+</style>
+</head>
+<body>
+<div class="slide-wrap"><div class="scale" id="box"><div class="slide" id="slide">
+<div class="content">
+<h1>3. 동일 데이터의 분절된 표현</h1>
+
+<div class="list">
+<div class="item">
+<strong>하나의 생산 대상</strong>이<br/>
+공정별로 서로 다른 용어와 단위로 관리됨
+</div>
+<div class="item">
+Part / Block / Nesting / Welding 객체 / 면적 / Jig 기준 등<br/>
+<strong>공정별 표현만 존재</strong>
+</div>
+<div class="item">
+각 공정에서는 합리적이나,<br/>
+<strong>하나의 생산 흐름으로 인식되기 어려움</strong>
+</div>
+<div class="item">
+결과적으로 사용자는<br/>
+프로그램을 <strong>독립적인 작업 도구</strong>로 인식
+</div>
+</div>
+
+<div class="statement">
+문제의 본질은 기능 부족이 아니라,<br/>
+<span style="color:var(--accent)">공정 중심의 공통 개념과 데이터 흐름이 구조적으로 드러나지 않는 것</span>이다.
+</div>
+</div>
+<div class="footer">Cadwin Production Integration • 2026</div>
+<div class="logo">CadwinSystem</div>
+</div></div></div>
+<script>
+(function(){const s=document.getElementById('slide'),b=document.getElementById('box');
+function fit(){s.style.transform='scale('+Math.min(b.clientWidth/1920,b.clientHeight/1080)+')';}
+window.addEventListener('resize',fit);fit();})();
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SmartLauncher Platform – Slider</title>
+<style>
+  html,body{height:100%;}
+  body{margin:0;background:#000;overflow:hidden;}
+  .slider{display:flex;height:100vh;width:2300vw;transition:transform .45s ease;}
+  .slide{width:100vw;height:100vh;border:0;}
+  .hud{
+    position:fixed;left:24px;bottom:18px;
+    display:flex;gap:14px;align-items:center;
+    color:rgba(255,255,255,.85);
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    font-size:14px;user-select:none;
+  }
+  .chip{
+    padding:8px 10px;border-radius:999px;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.14);
+    backdrop-filter: blur(8px);
+  }
+  .btn{
+    cursor:pointer;padding:8px 12px;border-radius:12px;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .btn:active{transform:translateY(1px);}
+</style>
+</head>
+<body>
+  <div id="slider" class="slider">
+    <iframe class="slide" src="./SmartLauncher_Platform_01.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_02.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_03.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_04.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_05.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_06.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_07.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_08.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_09A.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_09B.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_10.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_11.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_12.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_13.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_14.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_15.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_16.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_17.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_18.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_19.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_20.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_21.html" loading="lazy"></iframe>
+<iframe class="slide" src="./SmartLauncher_Platform_22.html" loading="lazy"></iframe>
+  </div>
+
+  <div class="hud">
+    <div class="chip" id="counter">1 / 23</div>
+    <div class="chip">← / → 이동</div>
+    <div class="btn" id="prev">Prev</div>
+    <div class="btn" id="next">Next</div>
+  </div>
+
+<script>
+(function(){
+  let idx=0;
+  const total=23;
+  const slider=document.getElementById('slider');
+  const counter=document.getElementById('counter');
+  const prev=document.getElementById('prev');
+  const next=document.getElementById('next');
+
+  function render(){
+    slider.style.transform = `translateX(${-idx*100}vw)`;
+    counter.textContent = `${idx+1} / ${total}`;
+  }
+  function go(d){
+    idx=Math.max(0, Math.min(total-1, idx+d));
+    render();
+  }
+
+  window.addEventListener('keydown', (e)=>{
+    if(e.key==='ArrowRight') go(1);
+    if(e.key==='ArrowLeft') go(-1);
+  });
+  prev.addEventListener('click', ()=>go(-1));
+  next.addEventListener('click', ()=>go(1));
+
+  let wheelLock=false;
+  window.addEventListener('wheel', (e)=>{
+    if(wheelLock) return;
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if(delta>30){ wheelLock=true; go(1); setTimeout(()=>wheelLock=false, 220); }
+    if(delta<-30){ wheelLock=true; go(-1); setTimeout(()=>wheelLock=false, 220); }
+  }, {passive:true});
+
+  render();
+})();
+</script>
+</body>
+</html>

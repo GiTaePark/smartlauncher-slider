@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>As-Is 구조 분석 – 생산 파이프라인</title>
+<style>
+:root{
+ --bg0:#0b0f18; --bg1:#070a12; --fg:#eaf0ff; --muted:#a8b3cf; --accent:#6ea8ff; --grid:rgba(255,255,255,.06);
+}
+*{box-sizing:border-box}
+body{
+ margin:0; background:radial-gradient(1200px 700px at 20% 20%, rgba(110,168,255,.18), transparent 55%),
+ linear-gradient(180deg,var(--bg0),var(--bg1));
+ color:var(--fg); font-family:"Pretendard","Noto Sans KR",system-ui;
+ display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px;
+}
+.slide-wrap{width:min(100%,1200px);}
+.scale{width:100%;aspect-ratio:16/9;position:relative;}
+.slide{
+ width:1920px;height:1080px; position:absolute; inset:0;
+ background:radial-gradient(1000px 600px at 75% 70%, rgba(132,255,230,.08), transparent 60%);
+ border:1px solid rgba(255,255,255,.10); border-radius:28px;
+ box-shadow:0 30px 90px rgba(0,0,0,.55); transform-origin:top left;
+}
+.content{position:absolute; inset:0; padding:120px 160px; display:flex; flex-direction:column; gap:36px;}
+h1{margin:0;font-size:64px;}
+.lead{font-size:30px;color:var(--muted);line-height:1.5;max-width:1400px;}
+.table{margin-top:10px; border-radius:22px; overflow:hidden; border:1px solid rgba(255,255,255,.12);}
+.row{display:grid; grid-template-columns: 1.2fr 2.2fr 1.2fr;}
+.cell{padding:22px 26px; font-size:24px; border-bottom:1px solid rgba(255,255,255,.08);}
+.head{background:rgba(110,168,255,.12); font-weight:800;}
+.stage{color:var(--accent); font-weight:700;}
+.footer{position:absolute; left:160px; bottom:90px; font-size:22px; color:rgba(234,240,255,.65);}
+.logo{position:absolute; right:120px; bottom:80px; padding:14px 18px; border-radius:16px;
+ background:rgba(15,22,38,.55); border:1px solid rgba(255,255,255,.10);
+ font-size:26px; font-weight:900;}
+</style>
+</head>
+<body>
+<div class="slide-wrap">
+ <div class="scale" id="box">
+  <div class="slide" id="slide">
+   <div class="content">
+    <h1>2. 현재 자사 조선 생산 소프트웨어 구조 (As‑Is)</h1>
+    <div class="lead">
+     우리 회사의 생산 소프트웨어는 여러 개의 개별 프로그램처럼 보이지만,<br/>
+     실제로는 <strong>설계 이후부터 현장 투입 직전까지의 선체 생산 파이프라인</strong>가 단계적으로 구축된 구조이다.
+    </div>
+
+    <div class="table">
+      <div class="row head">
+        <div class="cell">생산 단계</div>
+        <div class="cell">역할</div>
+        <div class="cell">제품</div>
+      </div>
+      <div class="row">
+        <div class="cell stage">Model → Production Data</div>
+        <div class="cell">설계 모델 기반 생산 기준 데이터 생성</div>
+        <div class="cell">SmartHull</div>
+      </div>
+      <div class="row">
+        <div class="cell stage">Cutting & Nesting</div>
+        <div class="cell">부재 배치, 자재 관리, 절단/NC 생성</div>
+        <div class="cell">CadwinNest</div>
+      </div>
+      <div class="row">
+        <div class="cell stage">Welding & Assembly</div>
+        <div class="cell">용접 정보, 조립 도면 생성</div>
+        <div class="cell">SmartWeld</div>
+      </div>
+      <div class="row">
+        <div class="cell stage">Painting</div>
+        <div class="cell">도장 면적·스펙 산출</div>
+        <div class="cell">SmartPaint</div>
+      </div>
+      <div class="row">
+        <div class="cell stage">Jig & Remarking</div>
+        <div class="cell">Jig/Remarking 산출 및 시뮬레이션</div>
+        <div class="cell">SmartJig</div>
+      </div>
+    </div>
+   </div>
+   <div class="footer">Cadwin Production Integration • 2026</div>
+   <div class="logo">CadwinSystem</div>
+  </div>
+ </div>
+</div>
+<script>
+(function(){
+ const slide=document.getElementById('slide');
+ const box=document.getElementById('box');
+ function fit(){ slide.style.transform='scale('+Math.min(box.clientWidth/1920, box.clientHeight/1080)+')'; }
+ window.addEventListener('resize',fit); fit();
+})();
+</script>
+</body>
+</html>

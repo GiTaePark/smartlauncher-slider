@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>통합 실행 전략 개요</title>
+<style>
+:root{--bg0:#0b0f18;--bg1:#070a12;--fg:#eaf0ff;--muted:#a8b3cf;--accent:#6ea8ff;}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg0),var(--bg1));color:var(--fg);
+font-family:"Pretendard","Noto Sans KR",system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+.slide-wrap{width:min(100%,1200px);}
+.scale{width:100%;aspect-ratio:16/9;position:relative;}
+.slide{width:1920px;height:1080px;position:absolute;inset:0;
+background:radial-gradient(900px 600px at 75% 70%, rgba(132,255,230,.08), transparent 60%);
+border:1px solid rgba(255,255,255,.10);border-radius:28px;
+box-shadow:0 30px 90px rgba(0,0,0,.55);transform-origin:top left;}
+.content{position:absolute;inset:0;padding:120px 160px;display:flex;flex-direction:column;gap:44px;}
+h1{margin:0;font-size:64px;}
+.lead{font-size:30px;color:var(--muted);line-height:1.55;max-width:1500px;}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;}
+.step{padding:36px;border-radius:24px;background:rgba(15,22,38,.65);border:1px solid rgba(255,255,255,.10);}
+.step h3{margin:0 0 16px 0;font-size:30px;color:var(--accent);}
+.step p{margin:0;font-size:26px;line-height:1.5;}
+.statement{padding:40px;border-radius:26px;border:2px solid rgba(110,168,255,.55);
+background:rgba(110,168,255,.08);font-size:32px;font-weight:900;line-height:1.4;}
+.footer{position:absolute;left:160px;bottom:90px;font-size:22px;color:rgba(234,240,255,.65);}
+.logo{position:absolute;right:120px;bottom:80px;padding:14px 18px;border-radius:16px;
+background:rgba(15,22,38,.55);border:1px solid rgba(255,255,255,.10);font-size:26px;font-weight:900;}
+</style>
+</head>
+<body>
+<div class="slide-wrap"><div class="scale" id="box"><div class="slide" id="slide">
+<div class="content">
+<h1>5. 통합 실행 전략</h1>
+<div class="lead">
+Single Production Data Flow를 실제로 구현하기 위해,<br/>
+본 기획서는 조선 Production 통합을 <strong>단계적으로 실행 가능한 3단계 전략</strong>으로 정의한다.
+</div>
+
+<div class="steps">
+<div class="step">
+<h3>Step 1</h3>
+<p><strong>Production Data 표준화</strong><br/>공정 공통 기준 데이터 정립</p>
+</div>
+<div class="step">
+<h3>Step 2</h3>
+<p><strong>공정별 Execution App 정의</strong><br/>각 제품의 실행기 역할 명확화</p>
+</div>
+<div class="step">
+<h3>Step 3</h3>
+<p><strong>Production Platform화</strong><br/>확장 가능한 통합 구조 완성</p>
+</div>
+</div>
+
+<div class="statement">
+통합은 한 번에 완성되는 시스템이 아니라,<br/>
+<span style="color:var(--accent)">단계적으로 실행·확장되는 구조</span>이다.
+</div>
+</div>
+<div class="footer">Cadwin Production Integration • 2026</div>
+<div class="logo">CadwinSystem</div>
+</div></div></div>
+<script>
+(function(){const s=document.getElementById('slide'),b=document.getElementById('box');
+function fit(){s.style.transform='scale('+Math.min(b.clientWidth/1920,b.clientHeight/1080)+')';}
+window.addEventListener('resize',fit);fit();})();
+</script>
+</body>
+</html>

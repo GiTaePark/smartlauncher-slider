@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>공정별 데이터 표현 차이 – 상세</title>
+<style>
+:root{--bg0:#0b0f18;--bg1:#070a12;--fg:#eaf0ff;--muted:#a8b3cf;--accent:#6ea8ff;}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg0),var(--bg1));color:var(--fg);
+font-family:"Pretendard","Noto Sans KR",system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+.slide-wrap{width:min(100%,1200px);}
+.scale{width:100%;aspect-ratio:16/9;position:relative;}
+.slide{width:1920px;height:1080px;position:absolute;inset:0;
+background:radial-gradient(900px 600px at 75% 70%, rgba(132,255,230,.08), transparent 60%);
+border:1px solid rgba(255,255,255,.10);border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.55);transform-origin:top left;}
+.content{position:absolute;inset:0;padding:120px 160px;display:flex;flex-direction:column;gap:36px;}
+h1{margin:0;font-size:64px;}
+.table{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.12);}
+.row{display:grid;grid-template-columns:1.1fr 2.2fr 1.4fr;}
+.cell{padding:22px 26px;font-size:24px;border-bottom:1px solid rgba(255,255,255,.08);}
+.head{background:rgba(110,168,255,.12);font-weight:900;}
+.stage{color:var(--accent);font-weight:800;}
+.note{font-size:24px;color:var(--muted);max-width:1500px;}
+.footer{position:absolute;left:160px;bottom:90px;font-size:22px;color:rgba(234,240,255,.65);}
+.logo{position:absolute;right:120px;bottom:80px;padding:14px 18px;border-radius:16px;
+background:rgba(15,22,38,.55);border:1px solid rgba(255,255,255,.10);font-size:26px;font-weight:900;}
+</style>
+</head>
+<body>
+<div class="slide-wrap"><div class="scale" id="box"><div class="slide" id="slide">
+<div class="content">
+<h1>4. 공정별 데이터 표현 차이 (상세)</h1>
+
+<div class="table">
+<div class="row head">
+<div class="cell">공정 단계</div>
+<div class="cell">주요 데이터 표현</div>
+<div class="cell">실행 목적</div>
+</div>
+<div class="row">
+<div class="cell stage">Hull</div>
+<div class="cell">Part / Block 중심 생산 기준 데이터</div>
+<div class="cell">생산 기준 정의</div>
+</div>
+<div class="row">
+<div class="cell stage">Cutting</div>
+<div class="cell">Nesting / Cutting Sequence / NC</div>
+<div class="cell">절단 실행</div>
+</div>
+<div class="row">
+<div class="cell stage">Welding</div>
+<div class="cell">용접 객체 / 자세 / 각장</div>
+<div class="cell">용접 작업 실행</div>
+</div>
+<div class="row">
+<div class="cell stage">Painting</div>
+<div class="cell">Room 기반 면적 / 도장 스펙</div>
+<div class="cell">도장 작업 실행</div>
+</div>
+<div class="row">
+<div class="cell stage">Jig</div>
+<div class="cell">Jig Level Point / 지지·Remarking 정보</div>
+<div class="cell">조립 안정성 확보</div>
+</div>
+</div>
+
+<div class="note">
+모든 공정은 서로 다른 실행 목적을 가지지만,<br/>
+<strong>출발점은 동일한 하나의 생산 데이터</strong>이다.
+</div>
+</div>
+<div class="footer">Cadwin Production Integration • 2026</div>
+<div class="logo">CadwinSystem</div>
+</div></div></div>
+<script>
+(function(){const s=document.getElementById('slide'),b=document.getElementById('box');
+function fit(){s.style.transform='scale('+Math.min(b.clientWidth/1920,b.clientHeight/1080)+')';}
+window.addEventListener('resize',fit);fit();})();
+</script>
+</body>
+</html>

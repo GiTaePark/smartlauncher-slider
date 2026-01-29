@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SmartLauncher Platform 기획서 - 회사의 본질</title>
+  <style>
+    :root{
+      --bg0:#0b0f18;
+      --bg1:#070a12;
+      --fg:#eaf0ff;
+      --muted:#a8b3cf;
+      --accent:#6ea8ff;
+      --grid:rgba(255,255,255,.06);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1200px 700px at 18% 20%, rgba(110,168,255,.18), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      color:var(--fg);
+      font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      display:flex;
+      min-height:100vh;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .slide-wrap{width:min(100%,1200px);}
+    .scale{width:100%;aspect-ratio:16/9;position:relative;}
+    .slide{
+      width:1920px;height:1080px;
+      position:absolute;inset:0;
+      background:
+        radial-gradient(1000px 600px at 75% 70%, rgba(132,255,230,.08), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:28px;
+      box-shadow:0 30px 90px rgba(0,0,0,.55);
+      transform-origin:top left;
+    }
+
+    .grid{
+      position:absolute;inset:-2px;
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size:64px 64px;
+      mask-image:radial-gradient(700px 480px at 30% 20%, rgba(0,0,0,1), rgba(0,0,0,0));
+      pointer-events:none;
+    }
+
+    .content{
+      position:absolute;inset:0;
+      padding:120px 160px;
+      display:flex;
+      flex-direction:column;
+      gap:46px;
+    }
+
+    h1{
+      margin:0;
+      font-size:68px;
+      letter-spacing:-0.02em;
+    }
+
+    .lead{
+      font-size:30px;
+      line-height:1.5;
+      color:var(--muted);
+      max-width:1400px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      margin-top:10px;
+    }
+
+    .card{
+      padding:36px 40px;
+      border-radius:22px;
+      background:rgba(15,22,38,.65);
+      border:1px solid rgba(255,255,255,.10);
+    }
+
+    .card h3{
+      margin:0 0 18px 0;
+      font-size:32px;
+      color:var(--accent);
+    }
+
+    .card p{
+      margin:0;
+      font-size:26px;
+      line-height:1.55;
+      color:var(--fg);
+    }
+
+    .statement{
+      margin-top:10px;
+      padding:40px;
+      border-radius:26px;
+      border:2px solid rgba(110,168,255,.55);
+      background:rgba(110,168,255,.08);
+      font-size:34px;
+      font-weight:800;
+      line-height:1.4;
+      max-width:1400px;
+      margin-right:260px; /* logo 영역 확보 */
+    }
+
+    .statement span{
+      color:var(--accent);
+    }
+
+    .footer{
+      position:absolute;
+      left:160px;
+      bottom:90px;
+      font-size:22px;
+      color:rgba(234,240,255,.65);
+    }
+
+    .logo{
+      position:absolute;
+      right:120px;
+      bottom:80px;
+      padding:14px 18px;
+      border-radius:16px;
+      background:rgba(15,22,38,.55);
+      border:1px solid rgba(255,255,255,.10);
+      font-size:26px;
+      font-weight:900;
+      letter-spacing:-0.01em;
+    }
+
+    @media print{
+      body{background:#000;padding:0}
+      .scale{aspect-ratio:auto}
+      .slide{border:none;border-radius:0;box-shadow:none;transform:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-wrap">
+    <div class="scale" id="scaleBox">
+      <div class="slide" id="slide">
+        <div class="grid"></div>
+
+        <div class="content">
+          <h1>1. 추구하는 회사의 본질</h1>
+
+          <div class="lead">
+            우리 회사는 개별 공정이나 단일 기능을 제공하는 솔루션 기업이 아니라,<br/>
+            <strong>조선 생산 전 공정을 하나의 디지털 흐름으로 연결하는 Production Software 회사</strong>를 지향한다.
+          </div>
+
+          <div class="cards">
+            <div class="card">
+              <h3>우리의 관점</h3>
+              <p>
+                생산 설계 데이터는 단순히 추출·가공해<br/>
+                특정 공정에 전달하는 대상이 아니다.
+              </p>
+            </div>
+            <div class="card">
+              <h3>우리가 하는 것</h3>
+              <p>
+                설계 이후 생성되는 데이터를 생산 관점에서 재정의하고,<br/>
+                절단·용접·도장·조립 등 현장에서 <strong>실행 가능한 생산 데이터</strong>로 전환한다.
+              </p>
+            </div>
+          </div>
+
+          <div class="statement">
+            생산 설계 데이터를 관리하는 회사가 아니라<br/>
+            <span>생산이 실제로 돌아가게 만드는<br/>
+            ‘현장 실행형 소프트웨어 회사’</span>
+          </div>
+        </div>
+
+        <div class="footer">Cadwin Production Integration • 2026</div>
+        <div class="logo">CadwinSystem</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const slide=document.getElementById('slide');
+      const box=document.getElementById('scaleBox');
+      function fit(){
+        const s=Math.min(box.clientWidth/1920, box.clientHeight/1080);
+        slide.style.transform='scale('+s+')';
+      }
+      window.addEventListener('resize',fit,{passive:true});
+      fit();
+    })();
+  </script>
+</body>
+</html>

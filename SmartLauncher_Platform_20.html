@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>향후 단계 (POC → 확장)</title>
+<style>
+:root{--bg0:#0b0f18;--bg1:#070a12;--fg:#eaf0ff;--muted:#a8b3cf;--accent:#6ea8ff;}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg0),var(--bg1));color:var(--fg);
+font-family:"Pretendard","Noto Sans KR",system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+.slide-wrap{width:min(100%,1200px);}
+.scale{width:100%;aspect-ratio:16/9;position:relative;}
+.slide{width:1920px;height:1080px;position:absolute;inset:0;
+background:radial-gradient(900px 600px at 75% 70%, rgba(132,255,230,.08), transparent 60%);
+border:1px solid rgba(255,255,255,.10);border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.55);transform-origin:top left;}
+.content{position:absolute;inset:0;padding:120px 160px;display:flex;flex-direction:column;gap:42px;}
+h1{margin:0;font-size:64px;}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;}
+.card{padding:32px;border-radius:22px;background:rgba(15,22,38,.65);border:1px solid rgba(255,255,255,.10);}
+.card h3{margin:0 0 10px 0;font-size:28px;color:var(--accent);}
+.card p{margin:0;font-size:24px;line-height:1.5;}
+.statement{padding:40px;border-radius:26px;border:2px solid rgba(110,168,255,.55);
+background:rgba(110,168,255,.08);font-size:32px;font-weight:900;line-height:1.4;}
+.footer{position:absolute;left:160px;bottom:90px;font-size:22px;color:rgba(234,240,255,.65);}
+.logo{position:absolute;right:120px;bottom:80px;padding:14px 18px;border-radius:16px;
+background:rgba(15,22,38,.55);border:1px solid rgba(255,255,255,.10);font-size:26px;font-weight:900;}
+</style>
+</head>
+<body>
+<div class="slide-wrap"><div class="scale" id="box"><div class="slide" id="slide">
+<div class="content">
+<h1>8. 향후 단계 (POC → 확장)</h1>
+
+<div class="cards">
+<div class="card">
+<h3>POC</h3>
+<p>
+SmartLauncher 최소 기능 구현<br/>
+SmartHull → CadwinNest<br/>
+통합 실행 구조 검증
+</p>
+</div>
+
+<div class="card">
+<h3>단계적 확장</h3>
+<p>
+SmartWeld / SmartPaint / SmartJig 연계<br/>
+공통 Production API 정식화
+</p>
+</div>
+
+<div class="card">
+<h3>Platform 정식화</h3>
+<p>
+고객 맞춤 App 확장<br/>
+외부 연계 및 사업 확장
+</p>
+</div>
+</div>
+
+<div class="statement">
+목표는 완성된 제품이 아니라,<br/>
+<span style="color:var(--accent)">통합 구조가 실제로 작동함을 증명</span>하는 것이다.
+</div>
+</div>
+<div class="footer">Cadwin Production Integration • 2026</div>
+<div class="logo">CadwinSystem</div>
+</div></div></div>
+<script>
+(function(){const s=document.getElementById('slide'),b=document.getElementById('box');
+function fit(){s.style.transform='scale('+Math.min(b.clientWidth/1920,b.clientHeight/1080)+')';}
+window.addEventListener('resize',fit);fit();})();
+</script>
+</body>
+</html>

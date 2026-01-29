@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"/>
+<title>SmartLauncher의 위치와 변화</title>
+<style>
+:root{--bg0:#0b0f18;--bg1:#070a12;--fg:#eaf0ff;--muted:#a8b3cf;--accent:#6ea8ff;}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg0),var(--bg1));color:var(--fg);
+font-family:"Pretendard","Noto Sans KR",system-ui;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;}
+.slide-wrap{width:min(100%,1200px);}
+.scale{width:100%;aspect-ratio:16/9;position:relative;}
+.slide{width:1920px;height:1080px;position:absolute;inset:0;
+background:radial-gradient(900px 600px at 75% 70%, rgba(132,255,230,.08), transparent 60%);
+border:1px solid rgba(255,255,255,.10);border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.55);transform-origin:top left;}
+.content{position:absolute;inset:0;padding:120px 160px;display:flex;flex-direction:column;gap:42px;}
+h1{margin:0;font-size:64px;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.card{padding:36px 40px;border-radius:22px;background:rgba(15,22,38,.65);border:1px solid rgba(255,255,255,.10);}
+.card h3{margin:0 0 14px 0;font-size:30px;color:var(--accent);}
+.card p{margin:0;font-size:26px;line-height:1.55;}
+.statement{padding:40px;border-radius:26px;border:2px solid rgba(110,168,255,.55);
+background:rgba(110,168,255,.08);font-size:32px;font-weight:900;line-height:1.4;max-width:1500px;}
+.footer{position:absolute;left:160px;bottom:90px;font-size:22px;color:rgba(234,240,255,.65);}
+.logo{position:absolute;right:120px;bottom:80px;padding:14px 18px;border-radius:16px;
+background:rgba(15,22,38,.55);border:1px solid rgba(255,255,255,.10);font-size:26px;font-weight:900;}
+</style>
+</head>
+<body>
+<div class="slide-wrap"><div class="scale" id="box"><div class="slide" id="slide">
+<div class="content">
+<h1>6. SmartLauncher의 위치와 변화</h1>
+
+<div class="cards">
+<div class="card">
+<h3>SmartLauncher의 위치</h3>
+<p>
+설계 이후 · 현장 실행 이전<br/>
+<strong>공정 실행의 시작과 연결 지점</strong><br/><br/>
+PLM / MES / ERP를<br/>
+대체하지 않는 구조
+</p>
+</div>
+
+<div class="card">
+<h3>현업의 변화</h3>
+<p>
+프로그램 선택 중심 작업 →<br/>
+<strong>생산 흐름 중심 작업</strong><br/><br/>
+데이터 단절 감소 ·<br/>
+실행 연속성 확보
+</p>
+</div>
+</div>
+
+<div class="statement">
+SmartLauncher는<br/>
+<span style="color:var(--accent)">조선 Production 실행을 실제로 움직이게 만드는 중심축</span>이다.
+</div>
+</div>
+<div class="footer">Cadwin Production Integration • 2026</div>
+<div class="logo">CadwinSystem</div>
+</div></div></div>
+<script>
+(function(){const s=document.getElementById('slide'),b=document.getElementById('box');
+function fit(){s.style.transform='scale('+Math.min(b.clientWidth/1920,b.clientHeight/1080)+')';}
+window.addEventListener('resize',fit);fit();})();
+</script>
+</body>
+</html>
